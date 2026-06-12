@@ -1,0 +1,29 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: sentinelnode_db
+    environment:
+      POSTGRES_USER: sentinel_admin
+      POSTGRES_PASSWORD: sentinel_password
+      POSTGRES_DB: sentinelnode
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    container_name: sentinelnode_redis
+    ports:
+      - "6379:6379"
+    restart: unless-stopped
+
+  # Note: Backend and Frontend are typically run via their respective dev servers 
+  # (uvicorn and next dev) for hot-reloading during development.
+  # They can be added here for full containerized testing.
+
+volumes:
+  postgres_data:
